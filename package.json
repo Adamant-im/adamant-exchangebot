@@ -57,7 +57,7 @@
     "bitcoinjs-lib": "^7.0.1",
     "ethers": "^6.17.0",
     "jsonminify": "^0.4.2",
-    "mongodb": "^7.6.0"
+    "mongodb": "^7.9.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
