@@ -48,7 +48,10 @@ async function clearDatabase() {
 }
 
 /**
- * Waits until the API client has finished its first node health check.
+ * Waits until the API client has selected a usable ADAMANT node.
+ *
+ * `adamant-api` 3.2.0 holds `onReady` until a loaded, non-syncing node is chosen,
+ * retrying the startup health check with capped backoff.
  *
  * @returns {Promise<void>}
  */

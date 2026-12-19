@@ -40,12 +40,11 @@ const api = new AdamantApi({
 /**
  * Reads KVS records with plain query parameters.
  *
- * `adamant-api` v3 prefixes every filter with `and:`, which released ADAMANT nodes
- * drop on `/api/states/get` (Adamant-im/adamant#277, adamant-api-jsclient#97). A
- * filtered query then returns every KVS record in the network, and the first one is
- * the latest write by any account under any key. Until the SDK fix ships, the bot
- * queries with plain parameters, which the nodes honour, and still validates every
- * record it gets back.
+ * `adamant-api` 3.2.0 sends plain filter names on `/api/states/get`. The bot still
+ * queries through this helper so the lookup stays a direct GET with the same
+ * parameters the node honours. `getKvsCryptoAddressRecord` still validates every
+ * returned record: a node that ignores filters can return another account's address
+ * (Adamant-im/adamant#277).
  *
  * The method is attached to the client instance rather than exported next to a copy
  * of it: spreading an `AdamantApi` instance copies its fields but none of its

@@ -113,7 +113,7 @@ Use these sources when implementing or reviewing changes:
 - Recommended issue title prefixes: <https://github.com/orgs/Adamant-im/discussions/5>
 - Recommended labels for issues and discussions: <https://github.com/orgs/Adamant-im/discussions/1>
 - ADAMANT docs: <https://docs.adamant.im>
-- Node and API schema: <https://schema.adamant.im> and <https://github.com/Adamant-im/adamant-schema>
+- Node and API schema: <https://schema.adamant.im> and the OpenAPI specification in <https://github.com/Adamant-im/adamant>
 - AIPs: <https://aips.adamant.im> and <https://github.com/Adamant-im/AIPs>
 - Canonical coin, token, and node metadata: <https://github.com/Adamant-im/adamant-wallets>
 

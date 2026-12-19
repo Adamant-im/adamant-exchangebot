@@ -349,6 +349,7 @@ describe('exchanger.getKvsCryptoAddress', () => {
     await expect(exchangerUtils.getKvsCryptoAddress('ETH', 'U1')).resolves.toBe('0xabc');
     // Plain names: released nodes drop `and:`-prefixed filters on /api/states/get
     // and return every KVS record in the network (Adamant-im/adamant#277).
+    // The lookup still validates every returned record.
     expect(api.getKvsRecords).toHaveBeenCalledWith({
       senderId: 'U1',
       key: 'eth:address',
