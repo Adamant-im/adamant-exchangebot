@@ -37,6 +37,7 @@ describe('modules/api', () => {
     'getTransaction',
     'getBlocks',
     'getAccountInfo',
+    'getKVS',
     'sendMessage',
   ])('exposes the SDK method %s', (method) => {
     expect(typeof api[method]).toBe('function');
@@ -51,5 +52,18 @@ describe('modules/api', () => {
     // No `and:` prefixes: released nodes drop them on /api/states/get and answer with
     // the whole network's KVS records (Adamant-im/adamant#277).
     expect(get).toHaveBeenCalledWith('states/get', params);
+
+    get.mockRestore();
+  });
+
+  test('reads KVS records through the SDK with plain query parameters', async () => {
+    const get = jest.spyOn(api, 'get').mockResolvedValue({ success: true, transactions: [] });
+    const params = { senderId: 'U1', key: 'eth:address', orderBy: 'timestamp:desc', limit: 100 };
+
+    await api.getKVS(params);
+
+    expect(get).toHaveBeenCalledWith('states/get', params);
+
+    get.mockRestore();
   });
 });
